@@ -19,10 +19,12 @@ This guide will help you deploy your Logo Reactivator app to GitHub Pages for fr
 
 Go to your GitHub repository → Settings → Secrets and variables → Actions
 
-**Add these secrets** (Repository secrets):
+**Add these client configuration values** (Repository variables or secrets as required by the workflow):
+
+**Do not publish a Gemini API key through `VITE_GEMINI_API_KEY`.** Vite embeds `VITE_` values into the browser bundle, even when GitHub Actions provides them as secrets. Live Gemini generation must use a protected server-side integration. Revoke any previously exposed key in its owning Google project before continuing.
 
 ```
-VITE_GEMINI_API_KEY = AIzaSyDLbqH7JRGjQiyIC2dmxI9gKzN_Rb5Dd5g
+# Gemini is intentionally not configured in the browser build.
 VITE_STRIPE_PUBLISHABLE_KEY = pk_test_your_stripe_key_here
 VITE_EMAILJS_SERVICE_ID = service_471pfai
 VITE_EMAILJS_TEMPLATE_ID = template_w91nsw8
@@ -63,7 +65,7 @@ https://YOUR_USERNAME.github.io/copy-of-logo-reactivator/
 ## What the Deployment Does
 
 ✅ **Automatic builds** on every push to main branch
-✅ **Environment variables** securely injected during build
+✅ **Public client configuration** injected during build (never use Vite variables for private API keys)
 ✅ **Optimized production build** with Vite
 ✅ **Static file hosting** on GitHub's CDN
 ✅ **HTTPS enabled** by default
